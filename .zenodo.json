@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-31",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -14,7 +14,7 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "For every sufficiently large integer n, we construct an n-vertex digraph with positive integer arc lengths and exactly ⌊√n⌋ distinct reachable ordered pairs for which every exact distance preserver has at least (1 − o(1)) n √(log n / log log n) arcs. Each length uses O(log n) bits. More generally, the worst-case minimum preserver size divided by n tends to infinity for every pair budget p = n<sup>1/2 − o(1)</sup> approaching the square-root exponent from below. We partition a product of square grids into paths, leaving a different grid unrestricted in each partition. Opposite traversal orders on a free square and on its lines permit a single length function under which every generating path is uniquely shortest. These paths force every arc of the graph.",
+  "description": "First released on 2026-12-31 (v1 DOI: 10.5281/zenodo.25828049). For every sufficiently large integer n, we construct an n-vertex digraph with positive integer arc lengths and exactly ⌊√n⌋ distinct reachable ordered pairs for which every exact distance preserver has at least (1 − o(1)) n √(log n / log log n) arcs. Each length uses O(log n) bits. More generally, the worst-case minimum preserver size divided by n tends to infinity for every pair budget p = n<sup>1/2 − o(1)</sup> approaching the square-root exponent from below. We partition a product of square grids into paths, leaving a different grid unrestricted in each partition. Opposite traversal orders on a free square and on its lines permit a single length function under which every generating path is uniquely shortest. These paths force every arc of the graph. The companion Lean 4 archive formalizes Theorems 1 and 2, Lemma 3, Corollary 4, and Propositions 5, 6, and 7.",
   "keywords": [
     "distance preservers",
     "weighted directed graphs",
@@ -22,5 +22,25 @@
     "lower bounds"
   ],
   "access_right": "open",
-  "license": "cc-by-4.0"
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/weighted-directed-distance-preservers-superlinear-sqrt-n",
+      "scheme": "url",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.25828048",
+      "scheme": "doi",
+      "relation": "isVersionOf",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25828049",
+      "scheme": "doi",
+      "relation": "isNewVersionOf",
+      "resource_type": "publication-preprint"
+    }
+  ]
 }

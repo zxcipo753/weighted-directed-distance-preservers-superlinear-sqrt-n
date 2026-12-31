@@ -710,9 +710,18 @@ cases. This describes particular choices of the ordering and
 restriction. The program checks the translated flows in these two
 cases and also solves the full affine example $(r,L)=(3,3)$ by simplex.
 
+\section*{Formalization}
+
+A companion Lean~4 archive (\nolinkurl{weighted-directed-distance-preservers-lean4-v101.tar.gz}) formalizes Theorems~\ref{thm:main} and~\ref{thm:finite}, Lemma~\ref{lem:compare}, Corollary~\ref{cor:converse}, and Propositions~\ref{prop:marks}, \ref{prop:scc}, and~\ref{prop:flow}. Because the archive uses a flat layout containing its own \texttt{README.md} and \texttt{SCOPE.md}, extract it into a fresh subdirectory and run the bundled checks there:
+\begin{quote}\footnotesize\ttfamily
+mkdir -p lean4\\
+tar -xzf weighted-directed-distance-preservers-lean4-v101.tar.gz -C lean4\\
+(cd lean4 \&\& shasum -a 256 -c SHA256SUMS \&\& python3 -IB -W error audit.py)
+\end{quote}
+
 \section*{Author contributions and use of AI}
 
-Peiwei Wu and Qian Peng conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{9}
 

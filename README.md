@@ -60,3 +60,13 @@ python3 -B -c 'from verify import product_step; print(product_step(4, 24, 0, 0))
 ```
 
 It accesses a graph with 110,075,314,176 vertices, 315,840 generating paths and 440,300,940,864 arcs without constructing the whole graph.
+
+## Formalization in Lean 4
+
+The companion archive `weighted-directed-distance-preservers-lean4-v101.tar.gz` formalizes Theorems 1 and 2, Lemma 3, Corollary 4, and Propositions 5, 6, and 7.
+
+Because the archive uses a flat directory layout containing its own `README.md` and `SCOPE.md`, unpack it into a dedicated subdirectory to avoid overwriting files in this repository:
+
+```sh
+mkdir -p lean4 && tar -xzf weighted-directed-distance-preservers-lean4-v101.tar.gz -C lean4 && (cd lean4 && shasum -a 256 -c SHA256SUMS && python3 -IB -W error audit.py)
+```
