@@ -1,0 +1,770 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!24!black,bookmarksnumbered=true]{hyperref}
+\hypersetup{
+  pdftitle={A superlinear lower bound for weighted directed distance preservers with floor(sqrt(n)) pairs},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfkeywords={distance preservers, directed graphs, unique shortest paths}
+}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{A superlinear lower bound for weighted directed\\
+distance preservers with $\lfloor\sqrt n\rfloor$ pairs}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.}}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every sufficiently large $n$, we construct an $n$-vertex digraph with
+positive integer arc lengths and $\lfloor\sqrt n\rfloor$ specified ordered
+pairs for which every exact distance preserver has at least
+$(1-o(1))\,n\sqrt{\log n/\log\log n}$ arcs. Each length uses $O(\log n)$
+bits. More generally, the worst-case minimum size is superlinear whenever
+the number of pairs is $n^{1/2-o(1)}$. The construction partitions a product
+of square grids into paths in several ways. Each partition leaves a different
+grid unrestricted, reducing the number of paths. Opposite orders on the
+unrestricted grid and on lines in that grid allow a single length function
+to make every path uniquely shortest. This excludes the square-root endpoint
+in the linear-size question for weighted digraphs.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G$ be an $n$-vertex digraph with nonnegative arc lengths and let
+$P$ be a set of $p$ ordered pairs of distinct vertices. An \emph{exact
+distance preserver} is a spanning subgraph $H$ with the inherited lengths
+such that $d_H(s,t)=d_G(s,t)$ for every $(s,t)\in P$. We take the
+distance to be $+\infty$ when $t$ is unreachable from $s$. Size counts
+arcs. Write $m(n,p)$ for the maximum, over these instances, of the minimum
+preserver size. Let $M(n,p)$ be the maximum size of an inclusion-minimal
+preserver over the same instances. Thus $m(n,p)\le M(n,p)$.
+
+Bodwin \cite[Open Question~1 in the arXiv text]{bodwin} asks for the
+largest number of pairs for which linear size is always possible.
+We consider the upper endpoint of the original range.
+
+\medskip
+\noindent\emph{Do all weighted digraphs admit a linear-size exact preserver at $\lfloor\sqrt n\rfloor$ pairs?}
+\medskip
+
+\noindent
+The classical $\Omega((np)^{2/3})$ lower bound of Coppersmith and
+Elkin~\cite{ce} and Bodwin's $O(n + p n^{2/3})$ upper bound~\cite{bodwin}
+give a linear lower bound and an $O(n^{7/6})$ upper bound at this endpoint.
+Indeed, $(np)^{2/3}=n(p/\sqrt n)^{2/3}$. The weighted undirected lower
+bound transfers by replacing each edge by two opposite arcs and orienting
+each requested pair arbitrarily. Forgetting orientations in any directed
+preserver gives an undirected preserver with at most as many edges.
+The upper bound gives linear size for $p=O(n^{1/3})$.
+
+\begin{theorem}\label{thm:main}
+For every sufficiently large integer $n$,
+\begin{equation}\label{eq:main}
+  M(n,\lfloor\sqrt n\rfloor)\ \ge\ m(n,\lfloor\sqrt n\rfloor)
+  \ \ge\ (1-o(1))\,n\sqrt{\frac{\log n}{\log\log n}}.
+\end{equation}
+More generally, for every positive integer budget
+$p(n)=n^{1/2-\eta(n)}$ with $\eta(n)\ge 0$ and $\eta(n)\to 0$,
+\[
+                    \frac{m(n,p(n))}{n}\longrightarrow\infty .
+\]
+In each case the witnessing digraph has exactly $n$ vertices and
+the stated number of distinct reachable ordered pairs. The arc
+lengths are positive integers of $O(\log n)$ bits. Every requested
+pair has a unique shortest path, and every arc lies on one of those paths.
+\end{theorem}
+
+The answer is therefore negative even for minimum preservers. The
+quantitative bound~\eqref{eq:main} concerns the exact floor. Below it
+we assert divergence for $p=n^{1/2-o(1)}$. The largest demand scale
+guaranteeing linear size remains open, as does the tight order at the
+endpoint. In particular, our construction does not establish superlinear
+size for any fixed exponent $1/2-\delta$ with $\delta>0$. We make no
+corresponding claim for unweighted digraphs. All logarithms are natural.
+
+\subsection{Why the order of intersections matters}
+
+Coppersmith and Elkin~\cite{ce} give an $O(n+p\sqrt n)$ upper bound for
+weighted undirected graphs. A short argument explains the same bound
+in a directed acyclic graph. Choose shortest paths for the reachable
+pairs using one common perturbation that breaks ties. For instance,
+number the arcs and add $\varepsilon 2^i$ to the length of arc $i$,
+choosing $\varepsilon>0$ small enough to preserve all strict comparisons
+between simple paths. The union of the chosen paths preserves the
+original distances. Assign each used arc to the first chosen path
+using it and mark its head on that path.
+
+Two paths cannot both mark two vertices. Acyclicity would put the
+vertices in the same order on both paths, and uniqueness would force
+the same segment between them. Its last arc could have only one owner.
+Thus, if $d_v$ counts marks at $v$ and $S=\sum_v d_v$, then
+\[
+ \sum_v \binom{d_v}{2}\le\binom p2,\qquad
+ S^2\le n\sum_v d_v^2\le n\bigl(S+p(p-1)\bigr).
+\]
+It follows that $S\le n+\sqrt{np(p-1)}$. In a general digraph two paths
+can visit many common vertices in reverse order. We exploit this
+possibility on almost every vertex.
+
+The remaining difficulty is metric. Even if no two paths contain the
+same ordered pair of vertices in the same order, one may be able to
+reroute the paths simultaneously while preserving their endpoints
+and every arc load. A nontrivial rerouting of this kind precludes a
+common choice of lengths making all the paths uniquely shortest. Bodwin's
+characterization of strong metrizability~\cite{metric} makes this
+obstruction precise. The stronger condition of infinite ordered
+bridge girth allows only
+$O(n+p+\min\{\sqrt n\,p,n\sqrt p\})$ vertex occurrences by
+Bodwin, Hoppenworth and Trabelsi~\cite[Theorem~28 in the arXiv text]{bridge}.
+This is linear at our budget. We construct the paths together
+with integer potentials that certify uniqueness even when intersections
+are frequent.
+
+\subsection{Other bounds}
+
+Hoppenworth, Xu and Xu~\cite{hxx} obtain an $\Omega((np)^{2/3})$ lower
+bound even for any given finite stretch in weighted digraphs of
+unrestricted aspect ratio. Its value at $p=\lfloor\sqrt n\rfloor$ is
+again linear. For weighted digraphs, Lin's upper bound for
+inclusion-minimal preservers~\cite[Theorem~1]{lin} gives
+$O(n^{7/6}(\log\log n/\log n)^{1/3})$ at this budget. The companion
+paper of Peng and Wu~\cite{pw} gives an existence bound of
+$3n^{1-\varepsilon}\sqrt p$ for an absolute $\varepsilon>0$ when
+$n^{1/2}\le p\le n^{3/2}$ and $n$ is sufficiently large. For nonsquare
+$n$ one can apply that bound after extending the pair set to
+$\lceil\sqrt n\rceil$. In the unweighted undirected setting,
+Green-Maimon and Parter~\cite[Theorem~1.2]{gp} give
+$O(n+(np\log n)^{2/3})$ edges for every inclusion-minimal preserver.
+The proof below is independent of these estimates.
+
+\section{A product of square grids}\label{sec:product}
+
+Suppose we can partition $N$ vertices into directed paths in each of
+$k$ colors, with no arc used twice. If there are $p_0$ paths altogether,
+their union has $kN-p_0$ arcs. The aim is to keep $p_0\le\sqrt N$ while
+letting $k$ grow and forcing all of these arcs.
+
+Take $k$ square grids of side $q$, so that $N=q^{2k}$. A line label in
+each grid would already require at least $q^k=\sqrt N$ paths per color.
+We omit one label per color. This saves a factor of at least $q$, but
+now a path must traverse an entire square in the coordinate whose
+label was omitted. We order this square by decreasing horizontal
+coordinate, while all line traversals increase that coordinate.
+This choice will let us compare every two colors at the first grid
+where two vertices differ.
+
+\begin{theorem}\label{thm:finite}
+For integers $k,q\ge 2$, put $N=q^{2k}$ and
+\begin{equation}\label{eq:p}
+ p_0=k\prod_{a=0}^{k-2}\min\{q^2,(a+1)(q-1)+1\}
+       \le k!\,q^{k-1}.
+\end{equation}
+There is a digraph on $N$ vertices with $p_0$ distinct ordered pairs
+whose unique shortest paths partition its $kN-p_0$ arcs. Its arc
+lengths are integers in $[k-1,k(16k^2)^kN)$. In particular, if
+$q\ge k!$, then $p_0\le\sqrt N$.
+\end{theorem}
+
+\subsection{Generating paths}
+
+Write $D=\{0,\ldots,q-1\}$. A vertex is a tuple
+\[
+ v=((x_1,y_1),\ldots,(x_k,y_k))\in(D^2)^k.
+\]
+Number the grids and colors from $1$ to $k$. For $i\ne j$ put
+\[
+                 a_{ij}=((j-i)\bmod k)-1,
+\]
+taking residues in $\{0,\ldots,k-1\}$. In any row $i$ or column $j$ of
+this array, the entries off the diagonal run once through
+$0,\ldots,k-2$. All grid coordinates and line labels use ordinary
+integer arithmetic.
+
+For color $j$, group the vertices by their common tuple of labels
+\begin{equation}\label{eq:labels}
+                  (y_i+a_{ij}x_i)_{i\ne j}.
+\end{equation}
+Grid $j$ is free. In each other grid the points lie on a line of slope
+$-a_{ij}$. Order every group lexicographically, reading the grids from
+$1$ to $k$ and using the keys
+\[
+ \operatorname{key}_{ij}(x_i,y_i)=
+   \begin{cases}
+     (-x_i,y_i), & i=j,\\
+     x_i,        & i\ne j.
+   \end{cases}
+\]
+On a line, its label and $x_i$ determine $y_i$, so no ties occur.
+Join successive vertices by forward arcs. We call the resulting list
+a \emph{generating path} and prescribe its first and last vertices as
+an ordered pair. Every list contains at least $q^2$ vertices from the
+choices in the free grid.
+
+For a parameter $a$, the labels $y+ax$ form the union of the integer
+intervals $[ax,ax+q-1]$ over $x\in D$. If $a\le q$, the union runs
+without gaps from $0$ to $(a+1)(q-1)$. If $a>q$, the intervals are
+disjoint. The number of labels is therefore the factor in~\eqref{eq:p}.
+The grids vary independently, so multiplying the factors and summing
+over colors counts the lists. Each factor is at most $(a+1)q$, giving
+the inequality in~\eqref{eq:p}. Distinctness of the ordered pairs
+will follow from the potential comparison below.
+
+\paragraph{Example.}
+For $k=3$ the three tuples of labels are
+\[
+ (y_2+x_2,y_3),\qquad (y_1,y_3+x_3),\qquad (y_1+x_1,y_2).
+\]
+In the first grid, color~1 traverses the whole square, color~2
+traverses horizontal rows, and color~3 traverses diagonals of slope
+$-1$. Fix all coordinates except $x_1$. The resulting $q$ vertices
+belong to one path of color~1 and one path of color~2, in opposite
+orders. At $q=6$ there are $6\cdot 11=66$ paths per color, giving
+$198$ pairs on $46{,}656$ vertices. The $216$-pair budget leaves room
+for $18$ further pairs. The generating paths alone force $139{,}770$ arcs.
+
+\subsection{Comparing colors at the first differing grid}
+
+We seek functions $H_j$ such that the increment of $H_j$ on every
+forward segment of color $j$ exceeds the increment of every other
+$H_\ell$. The increments themselves may have either sign. For a line
+of slope $-a$, we choose linear forms indexed by $b$ so that the loss
+from using the wrong form is proportional to $(a-b)^2$.
+
+Set $A=4k^2q$ and $B=4Aq$. Define
+\begin{equation}\label{eq:digits}
+ \begin{aligned}
+ h_{ij}(x,y)&=
+ \begin{cases}
+    -Ax, & i=j,\\
+    -(2a_{ij}+1)y-a_{ij}^2x, & i\ne j,
+ \end{cases}\\
+ H_j(v)&=\sum_{i=1}^k B^{k-i}h_{ij}(x_i,y_i).
+ \end{aligned}
+\end{equation}
+For two vertices $u,v$, write $\Delta H_j=H_j(v)-H_j(u)$ and use
+the same convention for the functions on each grid.
+
+\begin{lemma}\label{lem:compare}
+If $u$ precedes $v$ on any generating path of color $j$, then
+\begin{equation}\label{eq:advantage}
+                  \Delta H_j>\Delta H_\ell\qquad(\ell\ne j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $i$ be the first grid on which the vertices differ and put
+$(s,t)=(x_i(v)-x_i(u),y_i(v)-y_i(u))$. The keys distinguish points
+on each allowed set, so grid $i$ determines the order.
+
+If $i=j$, either $s<0$ or $s=0$ and $t>0$. When $s<0$ we have
+$\Delta h_{ii}\ge A$. The increment of any line form with parameter
+$b$ is at most $(b+1)^2(q-1)\le (k-1)^2(q-1)<A$. When $s=0$ and
+$t>0$, the free form has increment zero and every line form has
+increment $-(2b+1)t<0$.
+
+If $i\ne j$, put $a=a_{ij}$. Now $s>0$ and $t=-as$. The line form
+with parameter $b$ has increment
+\begin{equation}\label{eq:square}
+ -(2b+1)t-b^2s=\bigl(a^2+a-(a-b)^2\bigr)s.
+\end{equation}
+The maximum occurs only at $b=a$. Its value is nonnegative, whereas
+the free form has increment $-As<0$.
+
+In either case the advantage at grid $i$ is an integer at least one.
+Every digit in~\eqref{eq:digits} lies in $[-A(q-1),0]$. Hence the
+later grids can reduce the weighted advantage by at most
+\[
+ 2A(q-1)\sum_{r=i+1}^k B^{k-r}
+ \le B^{k-i}\frac{2A(q-1)}{B-1}<B^{k-i}.
+\]
+Earlier grids contribute zero, so the advantage remains positive.
+\end{proof}
+
+If two paths of different colors contained two vertices in the same
+order, Lemma~\ref{lem:compare} would give opposite strict inequalities.
+Thus their common vertices occur in reverse orders. Paths of one color
+are vertex-disjoint. It follows that the ordered pairs are distinct
+and every arc has a unique color. Each color accounts for $N$ vertex
+occurrences. Subtracting one per list gives $kN-p_0$ distinct arcs.
+
+\subsection{One length function}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+To obtain positive lengths, subtract the same function from all the
+scaled potentials. Put
+\begin{equation}\label{eq:length}
+ F_j=kH_j-\sum_{\ell=1}^k H_\ell,\qquad
+ w(u,v)=F_j(v)-F_j(u)\quad\text{on an arc of color }j.
+\end{equation}
+On such an arc $e=(u,v)$, the comparison lemma gives
+\[
+ w(e)=\sum_{\ell\ne j}(\Delta H_j-\Delta H_\ell)\ge k-1.
+\]
+The reduced cost with respect to $F_j$ is zero. For $\ell\ne j$ it is
+\begin{equation}\label{eq:slack}
+ w(e)+F_\ell(u)-F_\ell(v)
+     =k(\Delta H_j-\Delta H_\ell)\ge k.
+\end{equation}
+
+Consider a generating path $R$ of color $j$ from $s$ to $t$. Its length
+telescopes to $F_j(t)-F_j(s)$. For any $s$--$t$ walk $Q$, let $b_j(Q)$
+count occurrences of arcs of colors other than $j$. Summing reduced
+costs with respect to $F_j$ gives
+\[
+ w(Q)\ge F_j(t)-F_j(s)+k\,b_j(Q).
+\]
+If $b_j(Q)=0$, then $Q$ must stay on $R$ because the arcs of color
+$j$ form vertex-disjoint directed chains. The only such walk from $s$
+to $t$ is $R$ itself. Hence $R$ is uniquely shortest. Removing any arc
+increases the distance of the ordered pair of its generating path,
+possibly to infinity.
+
+Finally, $H_j(v)\le 0$ and
+\[
+ |H_j(v)|\le A(q-1)\frac{B^k-1}{B-1}<B^k/2.
+\]
+Thus $|\Delta H_j|<B^k/2$, so each difference of two increments
+is less than $B^k$. We obtain
+$w(e)< kB^k=k(16k^2)^kN$. The demand estimate follows from
+$k!\,q^{k-1}\le q^k$ when $q\ge k!$.
+\end{proof}
+
+For $q\ge k!$ we have $k\le q$ and $16\le q^4$, so
+$kB^k\le q^{8k+1}\le N^{17/4}$. This gives a uniform $O(\log N)$
+bit bound in the regime used below. In fact, as $k$ grows,
+$\log(k(16k^2)^k)=O(k\log k)=o(\log N)$ in that regime, so the
+upper bound on lengths is $N^{1+o(1)}$.
+
+\section{Exact vertex and pair counts}\label{sec:counts}
+
+\paragraph{Adding pairs.}
+Every contiguous subpath of a generating path is uniquely shortest
+between its endpoints. Replacing it by a different walk of no greater
+length would contradict uniqueness of the generating path. In particular,
+every arc supplies a reachable ordered pair with a unique one-arc
+shortest path. These pairs are distinct and disjoint from the original
+demands. Indeed, each generating path has at least three arcs and no
+other generating path can contain its two endpoints in that order.
+We may therefore add up to $kN-p_0$ such pairs while retaining every
+original demand and every forced arc.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $n\ge 16$ choose the largest integer $k\ge 2$ with
+$(k!)^{2k}\le n$ and put
+\[
+       q=\left\lfloor n^{1/(2k)}\right\rfloor,\qquad N=q^{2k}.
+\]
+Then $q\ge k!$, $k\to\infty$, and
+\[
+      1\le \frac{n}{N} < (1+1/q)^{2k}\le \exp(2k/q)=1+o(1).
+\]
+Apply Theorem~\ref{thm:finite} and add $n-N$ isolated vertices.
+The original $p_0$ pairs satisfy
+$p_0\le q^k\le\lfloor\sqrt n\rfloor$. Since $kN-p_0>\sqrt n$
+for large $n$, we can add exactly $\lfloor\sqrt n\rfloor-p_0$
+one-arc pairs.
+
+Maximality of $k$ gives
+\[
+       2k\log(k!)\le\log n<2(k+1)\log((k+1)!).
+\]
+Using $\log(k!)=k\log k+O(k)$ on both sides yields
+$\log n\sim 2k^2\log k$ and $\log\log n\sim 2\log k$. Consequently
+\[
+ k\sim\sqrt{\frac{\log n}{\log\log n}},\qquad
+ kN-p_0\sim n\sqrt{\frac{\log n}{\log\log n}}.
+\]
+Every preserver contains these $kN-p_0$ arcs, proving~\eqref{eq:main}.
+
+For the second assertion fix an integer $K\ge 2$ before letting $n$
+grow. Use $k=K$ and $q=\lfloor n^{1/(2K)}\rfloor$. Again $N\sim n$
+and eventually $q\ge K!$. This time
+\begin{equation}\label{eq:fixed}
+ p_0\le K!\,n^{1/2-1/(2K)},\qquad KN-p_0=(K-o(1))n .
+\end{equation}
+Once $\eta(n)\le 1/(4K)$, the ratio of $p(n)$ to the upper bound on
+$p_0$ is at least $n^{1/(4K)}/K!$, which tends to infinity. Since
+$p(n)=o(n)$, adding one-arc pairs again suffices. Thus
+$\liminf_{n\to\infty}m(n,p(n))/n\ge K$ for every fixed $K$, proving
+divergence. The bit bound in both cases follows from $N\le n$.
+\end{proof}
+
+\begin{corollary}\label{cor:converse}
+Let $0\le p(n)\le n(n-1)$ be integer budgets. If $m(n,p(n))\le Cn$
+eventually, then for each fixed integer $K>\max\{1,C\}$ one has
+\[
+             p(n)<K!\,n^{1/2-1/(2K)}
+                   \qquad\text{for all sufficiently large }n.
+\]
+The same implication holds with $M$ in place of $m$.
+\end{corollary}
+
+\begin{proof}
+Otherwise, along an infinite subsequence the construction
+in~\eqref{eq:fixed} fits the budget and forces more than $Cn$ arcs.
+If the one-arc pairs run out, use arbitrary unused ordered pairs under
+the infinite-distance convention, or, if all pairs must be reachable,
+first add missing arcs priced above every old prescribed path.
+The original unique shortest paths still force all their arcs,
+contradicting the bound on $m$. Finally $m\le M$.
+\end{proof}
+
+The number of labels per constrained grid is at least $q$. Thus
+$p_0\ge kq^{k-1}=kN^{1/2-1/(2k)}$. When $N\sim n$ and $k\to\infty$,
+this exceeds $n^{1/2-\delta}$ for each fixed $\delta>0$ once $n$
+is large. Keeping $k$ bounded instead leaves the ratio of arcs to
+vertices bounded. This explains the limitation of this parameter choice.
+
+\section{Reverse intersections}\label{sec:intersections}
+
+We return to the marking argument from the introduction. In the
+unpadded product each arc belongs to a single generating path, so the
+marks are independent of the order in which paths are processed.
+Write $d_v$ for the number of paths marking $v$, and put
+$x_+=\max\{x,0\}$.
+
+\begin{proposition}\label{prop:marks}
+For $q=k!$ and every fixed $C\ge 0$ the product satisfies
+\[
+ \frac{\sum_v(d_v-C)_+^2}{N+p_0^2}
+ \ \ge\ \frac{1-N^{-1/2}}{2}(k-C)_+^2
+ \ \longrightarrow\ \infty .
+\]
+There are also products with $p_0\le\sqrt N$ for which
+$|\{v:d_v>C\}|/p_0^2\to\infty$.
+\end{proposition}
+
+\begin{proof}
+One path per color visits each vertex, and that path marks the vertex
+unless it is first. There are only $p_0$ first positions across all
+lists. Hence at least $N-p_0$ vertices have $d_v=k$, and
+$\sum_v d_v=kN-p_0$. The first assertion follows from $p_0^2\le N$.
+For the second take $q=(k!)^2$, so that
+$p_0^2/N\le (k!/q)^2=(k!)^{-2}$, and use the same count.
+\end{proof}
+
+The repeated intersections have a simple distance identity. If two
+paths of colors $j,\ell$ share vertices $u,v$ with $u$ before $v$
+on the first path, then $v$ precedes $u$ on the second. By subpath
+uniqueness and~\eqref{eq:length},
+\[
+ d(u,v)+d(v,u)=(F_j-F_\ell)(v)-(F_j-F_\ell)(u)>0.
+\]
+For consecutive common vertices the two segments form a simple
+directed cycle. Along any sequence of common vertices in the order
+of color $j$, the displayed round-trip distances add by telescoping.
+Thus even this additivity is compatible with the large second moment.
+
+\begin{proposition}\label{prop:scc}
+For $k\ge 3$ the graph of Theorem~\ref{thm:finite} is strongly connected.
+\end{proposition}
+
+\begin{proof}
+Fix all grids except $i$. Two choices of the point in grid $i$ on
+the same allowed line are mutually reachable. Its line color goes
+from smaller to larger $x_i$, and color $i$ goes back. Intermediate
+vertices may change other grids, but the endpoints agree in those
+grids. Parameter $a=0$ connects each row. Parameter $a=1$ connects
+$(0,y)$ to $(1,y-1)$ in both directions for $1\le y<q$. These two
+parameters are available since $k\ge 3$. We can therefore change any
+one grid while fixing all other endpoint coordinates. Changing the
+grids in turn proves the claim.
+\end{proof}
+
+\section{Certificates and finite verification}\label{sec:verification}
+
+\subsection{Strict reduced costs for individual paths}
+
+The potential $F_j$ gives zero reduced cost to every arc of color $j$.
+For direct verification it is useful to make the zero set equal to
+one specified path. For each such path $R$ seek a potential $\phi_R$
+and use common lengths $W_e$ satisfying, for $e=(u,v)$,
+\begin{equation}\label{eq:certificate}
+ \begin{aligned}
+ W_e&\ge 1,\\
+ W_e+\phi_R(u)-\phi_R(v)&=0   &&\text{if }e\in E(R),\\
+ W_e+\phi_R(u)-\phi_R(v)&\ge 1&&\text{if }e\notin E(R).
+ \end{aligned}
+\end{equation}
+Summing along walks proves uniqueness, since a different walk with
+the same endpoints must leave the prescribed simple path.
+
+For a generating path $R$ of color $j$, let $r_j(v)$ be the position
+of $v$ on its own color-$j$ chain, starting at zero. Take
+\begin{equation}\label{eq:cert-point}
+ W_e=Nw(e),\qquad
+ \phi_R(v)=NF_j(v)-\mathbf{1}_{\{v\notin V(R)\}}r_j(v).
+\end{equation}
+On $R$ the correction vanishes. On each other chain of color $j$ the
+subtracted quantity increases by one per arc, so the reduced cost
+is exactly one. On an arc of another color, \eqref{eq:slack} leaves
+reduced cost at least $Nk-(N-1)>0$. Scaling all lengths by $N$
+preserves the shortest paths.
+
+For a contiguous subpath $R$ of a color-$j$ chain, subtract instead
+the number of arcs outside $E(R)$ preceding $v$ on its own color-$j$
+chain. This count stays constant on $R$, increases by one on every
+other arc of color $j$, and lies in $[0,N-1]$. The same inequalities
+therefore certify all one-arc additions.
+
+\subsection{What the program checks}
+
+The general result follows from the proofs above. The accompanying program
+\texttt{verify.py} checks finite instances using integer and rational
+arithmetic. For each row of Table~\ref{tab:checks} it builds the
+generating paths, checks the partitions and ordered pairs, tests the
+arc counts and length bounds, and verifies~\eqref{eq:slack}. It also
+checks the mark counts and, for $k\ge 3$, strong connectivity.
+The last two rows test small alphabets outside the square-root budget.
+
+\begin{table}[htbp]
+\centering
+\caption{Products built in full. The certificate column records whether
+\eqref{eq:certificate} is checked for each generating path and each arc.
+The last column counts Dijkstra runs.}\label{tab:checks}
+\small
+\begin{tabular}{@{}crrrrcr@{}}
+\toprule
+$(k,q)$ & $N$ & $p_0$ & $\lfloor\sqrt N\rfloor$ & Arcs & Certificate & Dijkstra \\
+\midrule
+$(2,2)$ & $16$       & $4$   & $4$   & $28$       & Yes & $4$ \\
+$(3,6)$ & $46{,}656$ & $198$ & $216$ & $139{,}770$ & Yes & $198$ \\
+$(4,3)$ & $6{,}561$  & $420$ & $81$  & $25{,}824$ & No  & $0$ \\
+$(5,2)$ & $1{,}024$  & $480$ & $32$  & $4{,}640$  & Yes & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the $16$-vertex graph the program independently solves the rational
+flow problem in Appendix~\ref{app:flow} and recomputes the four paths
+by Dijkstra's algorithm. On the $46{,}656$-vertex graph, Dijkstra's
+algorithm recomputes all 198 original generating paths.
+The 18 added pairs are certified via reduced costs.
+For this graph the original paths account for
+$198\cdot 139{,}770=27{,}674{,}460$ path--arc comparisons
+in~\eqref{eq:certificate}, and the added pairs for a further
+$2{,}515{,}860$. The shortest-path searches count ties up to two and
+check both the predecessor sequence and the distance.
+
+The program also computes a successor and its length directly from a
+vertex and a color. It compares this procedure with all successive
+vertices and chain ends in Table~\ref{tab:checks}. At $q=k!$ for
+$k=4,6,10,20$ it tests $552$ individual arcs, one per choice of color
+and first differing grid. These large graphs are never enumerated.
+Separate finite checks cover local digit comparisons, factorial sizes
+and rounding near changes in $k$.
+
+\appendix
+\section{A flow test for prescribed paths}\label{app:flow}
+
+The construction gives its own lengths. To check small examples
+independently, the program also asks whether \emph{any} common positive
+lengths can realize given paths as unique shortest paths. We describe
+a capacity formulation of the multiflow rigidity criterion of
+Bodwin~\cite[Theorem~3.5 in the arXiv text]{metric}. Using inequalities
+for capacities gives an especially simple initial feasible solution
+after the path variables are eliminated.
+
+\subsection{The alternative}
+
+Let $R_1,\ldots,R_s$ be a nonempty family of nontrivial simple directed
+paths with endpoints $s_i,t_i$. Work on their union $G=(V,E)$, and let
+$c_e$ be the number of paths containing $e$. For each $i$ send a
+nonnegative unit flow $f_i$ from $s_i$ to $t_i$. Write
+$\operatorname{div} f_i(v)$ for outflow minus inflow at $v$. The
+objective is the total flow outside the prescribed paths.
+\begin{equation}\label{eq:primal}
+ \begin{aligned}
+ \text{maximize}\quad & Z=\sum_i\sum_{e\notin E(R_i)} f_{ie}\\
+ \text{subject to}\quad
+ &\operatorname{div} f_i(v)=
+       \mathbf{1}_{\{v=s_i\}}-\mathbf{1}_{\{v=t_i\}} &&(i,v),\\
+ &\sum_i f_{ie}\le c_e &&(e\in E),\\
+ &f_{ie}\ge 0 &&(i,e).
+ \end{aligned}
+\end{equation}
+Sending each unit along its prescribed path gives value zero. The
+objective is bounded above by $\sum_e c_e$.
+
+\begin{proposition}\label{prop:flow}
+The optimum in~\eqref{eq:primal} is zero if and only if the paths can
+all be made uniquely shortest by common positive arc lengths. In that
+case there is a rational solution of~\eqref{eq:certificate}.
+\end{proposition}
+
+\begin{proof}
+Suppose a feasible flow has $Z>0$. The unused capacities
+$c_e-\sum_i f_{ie}$ form a nonnegative circulation because the original
+and new aggregate flows have identical balances. Add this circulation
+to any one commodity. This restores every arc load to $c_e$ without
+decreasing $Z$.
+
+Suppose positive lengths make every prescribed path uniquely shortest.
+Decompose each resulting flow into paths of total mass one and cycles. Such a
+decomposition follows by removing cycles of positive flow and then
+extracting source-to-target paths, each time subtracting the least flow
+on the chosen cycle or path. Each commodity costs at least the length
+of its prescribed path. Positive off-path flow forces either a different
+path carrying positive mass or a nonempty cycle, making the total cost
+strictly greater. This contradicts equality of all aggregate arc loads.
+
+Now suppose the optimum is zero. Rational linear programming duality
+gives nonnegative $w_e$ and unrestricted $h_i(v)$ such that
+\begin{align}
+ w_e+h_i(u)-h_i(v)&\ge\mathbf{1}_{\{e\notin E(R_i)\}}
+                        &&(e=(u,v)),\label{eq:dual}\\
+ \sum_e c_e w_e+\sum_i\bigl(h_i(s_i)-h_i(t_i)\bigr)&=0.
+                         \label{eq:dualvalue}
+\end{align}
+The left side of~\eqref{eq:dualvalue} sums the nonnegative reduced costs
+on the original paths, so each of them vanishes. Fix any $R_i$. Every
+simple directed cycle uses an arc outside $R_i$ and hence has $w$-length
+at least one by~\eqref{eq:dual}. For $a=|V|$ the lengths $aw_e-1$
+therefore have no negative cycle. Let $d(v)$ be the distance to $v$ for
+these lengths from a new source joined to every vertex by a zero-length
+arc. Set
+\[
+ W_{uv}=aw_{uv}+d(u)-d(v),\qquad \phi_i(v)=ah_i(v)-d(v).
+\]
+The distance inequalities give $W_{uv}\ge 1$. The new reduced costs
+equal $a$ times the old ones, proving~\eqref{eq:certificate} with
+rational data. The certificate implies uniqueness by summation.
+\end{proof}
+
+Positive optimum also rules out nonnegative lengths making the given
+paths uniquely shortest among simple paths. If such lengths existed,
+adding a sufficiently small positive constant to every arc would preserve
+all the finitely many strict simple-path comparisons.
+
+\subsection{Elimination and controls}
+
+On a path $R_i$, let $S$ be the prefix of vertices ending at the tail
+of a path arc $e$. Summing the balance equations over $S$ gives
+\[
+ f_{ie}=1+\text{off-path inflow to }S-\text{off-path outflow from }S.
+\]
+After substituting these formulas, only off-path flows remain as
+variables. The constraints are the capacities, nonnegativity on the
+eliminated arcs, and the balance equations at vertices outside $R_i$.
+The equation at the last path vertex follows by summation. Writing
+each equality as two inequalities gives right-hand sides zero or one,
+so all off-path variables can initially be zero.
+
+The program uses a rational simplex algorithm with Bland's rule. It
+checks the primal and dual solutions against the original coefficient
+matrix, verifies equality of objectives, and reconstructs the flows
+in~\eqref{eq:primal}. At optimum zero the multipliers for nonnegativity
+on the eliminated arcs vanish because their right-hand sides are one.
+The capacity multipliers supply $w_e$. On each path take $h_i$ to be
+minus the $w$-length of the remaining suffix, and at other vertices
+use the signed multipliers of the balance equations. The prefix
+substitution gives~\eqref{eq:dual} with these choices. After reweighting,
+the program checks~\eqref{eq:certificate} on every path and arc.
+
+\paragraph{Three vertices.}
+For each of the six ordered pairs, prescribe no path, the direct arc,
+or the path through the third vertex. Of the $3^6-1=728$ nonempty
+systems, a system fails precisely when the union contains a direct
+arc with the same endpoints as a prescribed two-arc path. Such an arc
+would itself have to be uniquely shortest as a subpath. In the absence
+of a conflict, unit lengths work. The solver agrees in every case and
+finds $415$ realizable systems.
+
+\paragraph{An affine family.}
+Let $r$ be an odd prime and $3\le L\le r$ odd. For each
+$x,y\in\mathbb F_r$ prescribe the path
+\[
+                      (b,y-bx),\qquad b=0,\ldots,L-1,
+\]
+in increasing layer order. Distinct paths meet at most once, since
+two distinct layers determine $x,y$. Between consecutive layers
+every possible arc occurs exactly once. Translate the second
+coordinate by one in every odd layer on every path. This preserves
+the endpoints, changes each transition, and permutes the arcs between
+each two layers. The new flows attain the upper bound $(L-1)r^2$
+in~\eqref{eq:primal}, despite the intersection condition.
+
+For $(r,L)=(7,3),(13,5)$ these examples can be obtained by restricting
+the quadratic construction of Bodwin, Hoppenworth and
+Trabelsi~\cite[Section~3.1]{bridge}. At the point $(x,y)$ retain
+the linear polynomials $f(X)=bX+c$ with $c=y-bx$ and
+$b=0,\ldots,L-1$. Their derivative is $b$. Start the first part of
+the circular derivative order at zero, give it size
+$\lceil r^2/3\rceil$, and put the selected linear polynomial first
+in any split block of tied derivatives. The part contains all the
+selected polynomials since $(L-1)r+1\le\lceil r^2/3\rceil$ in both
+cases. This describes particular choices of the ordering and
+restriction. The program checks the translated flows in these two
+cases and also solves the full affine example $(r,L)=(3,3)$ by simplex.
+
+\section*{Author contributions and use of AI}
+
+Peiwei Wu and Qian Peng conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+
+\bibitem{bodwin}
+Greg Bodwin.
+\href{https://doi.org/10.1137/19M123662X}{New results on linear size distance preservers}.
+\emph{SIAM Journal on Computing}, 50(2):662--673, 2021.
+Preliminary version,
+\href{https://doi.org/10.1137/1.9781611974782.39}{Linear size distance preservers},
+in \emph{SODA 2017}, pp.~600--615.
+\href{https://arxiv.org/abs/1605.01106}{arXiv:1605.01106}.
+
+\bibitem{metric}
+Greg Bodwin.
+\href{https://doi.org/10.1137/1.9781611975482.125}{On the structure of unique shortest paths in graphs}.
+In \emph{SODA 2019}, pp.~2071--2089.
+\href{https://arxiv.org/abs/1804.09745}{arXiv:1804.09745}.
+
+\bibitem{bridge}
+Greg Bodwin, Gary Hoppenworth, and Ohad Trabelsi.
+\href{https://doi.org/10.1109/FOCS57990.2023.00043}{Bridge girth: A unifying notion in network design}.
+In \emph{FOCS 2023}, pp.~600--648.
+\href{https://arxiv.org/abs/2212.11944}{arXiv:2212.11944}.
+
+\bibitem{ce}
+Don Coppersmith and Michael Elkin.
+\href{https://doi.org/10.1137/050630696}{Sparse sourcewise and pairwise distance preservers}.
+\emph{SIAM Journal on Discrete Mathematics}, 20(2):463--501, 2006.
+
+\bibitem{gp}
+Naomi Green-Maimon and Merav Parter.
+Distance preservers of nearly conjectured size.
+\href{https://arxiv.org/abs/2612.23379}{arXiv:2612.23379}, 2026.
+
+\bibitem{hxx}
+Gary Hoppenworth, Yinzhan Xu, and Zixuan Xu.
+\href{https://doi.org/10.1137/1.9781611978322.150}{New separations and reductions for directed hopsets and preservers}.
+In \emph{SODA 2025}, pp.~4405--4443.
+The preprint is titled \emph{New separations and reductions for directed preservers and hopsets},
+\href{https://arxiv.org/abs/2411.08151v2}{arXiv:2411.08151v2}.
+
+\bibitem{lin}
+Peiyuan Lin.
+Weighted distance preservers via four-path tail swaps.
+\href{https://arxiv.org/abs/2612.47691v1}{arXiv:2612.47691v1}, 2026.
+
+\bibitem{pw}
+Qian Peng and Peiwei Wu.
+A power saving for exact distance preservers in weighted directed graphs.
+Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25704866}{doi:10.5281/zenodo.25704866}.
+
+\end{thebibliography}
+
+\end{document}
